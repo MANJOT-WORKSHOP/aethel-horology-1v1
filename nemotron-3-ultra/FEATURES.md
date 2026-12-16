@@ -1,0 +1,27 @@
+# FEATURES — AETHEL HOROLOGY Core Feature Matrix
+
+Total Core Features: **18**  
+Status convention: **FAIL** = not yet implemented/verified; **PASS** = implemented and verified by automated test.
+
+| # | Feature | Area | What it does | Seen in | Status | Test |
+|---|---------|------|--------------|---------|--------|------|
+| 1 | Procedural Involute Gear Geometry | Geometry | Parametric spur gears with hollowed spokes, chamfered teeth, arbor pins, ruby jewel bushings; exact pitch-distance & gear-ratio helpers | Chapter 2, 3, 5 | FAIL | `geometry.test.js::gearGeometryValid` |
+| 2 | Procedural Clock Case & Crown | Geometry | Sculpted architectural case: stepped bezel, recessed flanks, lugs, plinth, fluted knurled crown, instanced hex screws | Chapter 1, 2, 4, 5 | FAIL | `geometry.test.js::caseGeometryValid` |
+| 3 | Procedural Sapphire Crystal Dome | Geometry | LatheGeometry optical sapphire with transmission=0.95, ior=1.77, thickness=0.45, AR sheen | Chapter 1, 2, 5 | FAIL | `geometry.test.js::sapphireGeometryValid` |
+| 4 | Procedural Escapement & Hairspring | Geometry | Sawtooth escape wheel, Swiss anchor fork, balance wheel with timing weights, coiled Archimedean hairspring (TubeGeometry), tourbillon cage | Chapter 3, 5 | FAIL | `geometry.test.js::escapementGeometryValid` |
+| 5 | Procedural Dauphine Hands & Time Sync | Geometry | Faceted hour/minute hands + counterbalanced needle seconds; synced to system time; smooth sweep, 4Hz step, 60x warp, crown wind modes | Chapter 1, 3, 5 | FAIL | `geometry.test.js::handsGeometryValid` |
+| 6 | Procedural PBR Texture Engine | Materials | 1024x1024 CanvasTexture generators: Genève stripes, Perlage graining, radial brushed metal, dial chapter ring, walnut grain; max anisotropy, explicit dispose | All chapters | FAIL | `geometry.test.js::texturesGenerateValid` |
+| 7 | Three Edition Material Palettes | Materials | Edition 01 Obsidian (dark Ti, rose-gold, ruby), Edition 02 Heritage Brass (aged brass, blued steel, walnut), Edition 03 Skeleton Ice (rhodium, cobalt, ice-blue) | Chapter 4, 5 | FAIL | `geometry.test.js::editionPalettesValid` |
+| 8 | Master 7-Layer Clock Assembly | Scene | 7 independently addressable layers: plinth, caseback, mainplate/bridges, 6-gear train, escapement, dial/hands, bezel/sapphire | All chapters | FAIL | `geometry.test.js::assemblyLayersValid` |
+| 9 | Custom GLSL Shader Suite | Shaders | DustMotes (volumetric particles <400), XRayScan (Fresnel blueprint sweep), SapphireCaustics (iridescent rim shimmer) | Chapter 2, 3, 5 | FAIL | `geometry.test.js::shadersCompileValid` |
+| 10 | Procedural Studio Lighting & Post-FX | Lighting | Drei Environment (256px) + 4 Lightformers + key spotlight + rim + ContactShadows; EffectComposer: selective Bloom, Vignette, ToneMapping, velocity-reactive ChromaticAberration | All chapters | FAIL | `geometry.test.js::lightingPostFXValid` |
+| 11 | Three Split-Out Animation Modes | Choreography | Axial Exploded (Z-axis stagger), Radial Burst (3D vectors), Half-Cutaway Peel (28° + X-Ray); frame-rate-independent exponential smoothing | Chapter 2, 3, 5 | FAIL | `e2e/horology.spec.js::splitOutModes` |
+| 12 | Camera Spline & Scroll Choreography | Choreography | CatmullRomCurve3 path + lookAt interpolation across 6 chapters; pointer parallax (disabled in OrbitControls chapter) | All chapters | FAIL | `e2e/horology.spec.js::cameraSpline` |
+| 13 | Rich 3D + UI Hover Interactions | Interaction | Hero micro-split (crystal lift + gear pulse), raycasted component hover (lift, highlight, telemetry card, detent click), magnetic reticle cursor, split-text reveals, metallic CTA sweep, progress rail | Chapter 1, 2, 3, 5 | FAIL | `e2e/horology.spec.js::hoverInteractions` |
+| 14 | Six Full-Viewport Scroll Chapters | UI/Scroll | Hero, Axial Split, Radial Burst, Editions, Configurator Lab, Specs/Commission; fixed WebGL canvas + HTML overlays; zero horizontal overflow | All chapters | FAIL | `e2e/horology.spec.js::scrollChapters` |
+| 15 | Interactive Atelier Configurator | Configurator | OrbitControls, Explode slider (0-100%), Split Mode switcher (4 modes), Edition selector (3), Time Engine selector (Live/60x/Wind), Soundscape toggle | Chapter 5 | FAIL | `e2e/horology.spec.js::configuratorControls` |
+| 16 | Mechanical Audio Engine (Web Audio API) | Audio | Procedural escapement tick-tock (dual-impulse + filtered noise), metallic hover detent click, crown wind ratchet burst; muted until user gesture | All chapters | FAIL | `e2e/horology.spec.js::audioEngine` |
+| 17 | Commission Modal with Draft Preview Gate | UI/Modal | "Request Private Commission" button → modal with Draft Preview + Explicit Confirm; validates Unicode/emoji; persists drafts to localStorage with round-trip readback | Chapter 6 | FAIL | `e2e/horology.spec.js::commissionModal` |
+| 18 | Zero-Error Production Verification | QA | Playwright against production build: zero console/page errors, zero WebGL warnings, zero 404s; viewport tests at 1440x900, 1024x640, 390x844; reduced-motion & tab-visibility compliance | All | FAIL | `e2e/horology.spec.js::zeroErrorVerification` |
+
+**Verification Rule:** Every Core feature must map to a concrete automated test ID (unit or E2E). No feature is PASS until its test passes in CI.

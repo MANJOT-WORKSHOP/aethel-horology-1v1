@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHEL HOROLOGY — Sculptural Mechanical Timepieces</title>
+  <style>
+    body { margin: 0; }
+    canvas { display: block; }
+    #hud { position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.8); padding: 10px; border-radius: 5px; }
+    #explodeButton, #editionButtons { margin-bottom: 10px; }
+    #explodeButton, #editionButtons button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <button id="explodeButton">Explode / Assemble</button>
+    <div id="editionButtons">
+      <button data-case="obsidian" data-gears="obsidian">Obsidian</button>
+      <button data-case="heritage-brass" data-gears="heritage-brass">Heritage Brass</button>
+      <button data-case="skeleton-ice" data-gears="skeleton-ice">Skeleton Ice</button>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.144/build/three.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.144/examples/jsm/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.144/examples/jsm/controls/OrbitControls.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+
+    const clock = new THREE.Clock();
+    const step = 0.01;
+
+    const explodeButton = document.getElementById('explodeButton');
+    const editionButtons = document.getElementById('editionButtons');
+
+    let exploded = false;
+    let caseMaterial = new THREE.MeshStandardMaterial({ color: 0x07080B });
+    let gearsMaterial = new THREE.MeshStandardMaterial({ color: 0x07080B });
+
+    function updateCaseMaterial(material, color) {
+      caseMaterial = new THREE.MeshStandardMaterial({ color });
+    }
+
+    function updateGearsMaterial(material, color) {
+      gearsMaterial = new THREE.MeshStandardMaterial({ color });
+    }
+
+    function explode() {
+      exploded = !exploded;
+      if (exploded) {
+        explodeButton.textContent = 'Assemble';
+        const box = new THREE.BoxHelper(scene.getObjectByName('case'), 0xFF0000);
+        scene.add(box);
+      } else {
+        explodeButton.textContent = 'Explode / Assemble';
+        scene.remove(scene.getObjectByName('case'));
+        scene.remove(scene.getObjectByName('hourHand'));
+        scene.remove(scene.getObjectByName('minuteHand'));
+        scene.remove(scene.getObjectByName('secondHand'));
+        scene.remove(scene.getObjectByName('innerGears'));
+        scene.remove(scene.getObjectByName('jewel'));
+        scene.remove(scene.getObjectByName('box'));
+      }
+    }
+
+    function changeEdition(button) {
+      const caseMaterialColor = button.getAttribute('data-case');
+      const gearsMaterialColor = button.getAttribute('data-gears');
+      updateCaseMaterial(caseMaterialColor);
+      updateGearsMaterial(gearsMaterialColor);
+    }
+
+    function animate() {
+      const elapsedTime = clock.getElapsedTime();
+
+      if (!exploded) {
+        const secondHand = scene.getObjectByName('secondHand');
+        const minuteHand = scene.getObjectByName('minuteHand');
+        const hourHand = scene.getObjectByName('hourHand');
+
+        secondHand.rotation.y += 2 * Math.PI * step * elapsedTime;
+        minuteHand.rotation.y += 2 * Math.PI * step * elapsedTime / 60;
+        hourHand.rotation.y += 2 * Math.PI * step * elapsedTime / 3600;
+      }
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    document.getElementById('explodeButton').addEventListener('click', explode);
+    editionButtons.addEventListener('click', (event) => {
+      changeEdition(event.target);
+    });
+
+    animate();
+  </script>
+</body>
+</html>
